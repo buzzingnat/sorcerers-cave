@@ -39,6 +39,10 @@ Strangers gain the advantage when they attack on being approached.
 ## COMBAT RULES
 # A Round of Fighting
 
+
+COMBAT RULES
+
+A Round of Fighting
 Each pairing-off or match is resolved separately. A die is rolled for each side, with that side's total strength (together with any bonus for advantage of surprise, the ring, etc.) being added to the score. The side with the higher score wins that match, and the opponent (or one of them, if there are two) is slain. If the score is tied, no one is slain in that match. After each match has been resolved in this way, one round of fighting is completed, and the turn ends.
 Example. A party comprising a hero with the magic sword, a woman, a dwarf, and a priest has approached an ogre and a troll, and found them hostile. The player may set up the fight thus:
     ogre (5)               |             troll (4)
