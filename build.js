@@ -1,33 +1,33 @@
-// terminal command trying to turn source maps on; does NOT work
-// npx babel ./js/main.js --watch --out-file public/client.js --source-maps inline
+import { build } from "esbuild";
 
-const fs = require('fs');
-const browserify = require('browserify');
-const watchify = require('watchify');
-const eslintify = require('eslintify');
+build({
+  entryPoints: ["src/main.ts"],
+  bundle: true,
+  minify: false,
+  outfile: 'public/client.js',
+});
 
-const bundler = browserify({
-    entries: ['./js/main.js'],
-    extensions: ['.js'],
-    paths: ['./node_modules','./js/'],
-    cache: {},
-    packageCache: {},
-    plugin: [watchify]
-}).transform({passthrough: 'warnings'}, eslintify)
-  .transform("babelify");
+/*
+ * The following compiles our src/main.ts file into 2 different kinds of files:
+ * "index.js" and "index.esm.js". Accounts for both browser and
+ * Node environments.
+const sharedConfig = {
+  entryPoints: ["src/main.ts"],
+  bundle: true,
+  minify: true,
+  external: Object.keys(dependencies).concat(Object.keys(peerDependencies)),
+};
 
-bundler.on('update', updateBundle);
+build({
+  ...sharedConfig,
+  platform: 'node', // for CJS
+  outfile: "dist/client.js",
+});
 
-function updateBundle() {
-    writeStream = fs.createWriteStream("public/client.js");
-    console.log('Updating public/client.js...');
-    writeStream.on('finish',  () => {
-        console.log('...Finished!');
-    });
-    bundler.bundle().on("error", function(err) {
-        console.log("Browserify error:", err.message);
-        console.log(err);
-    }).pipe(writeStream);
-}
-
-updateBundle();
+build({
+  ...sharedConfig,
+  outfile: "dist/client.esm.js",
+  platform: 'neutral', // for ESM
+  format: "esm",
+});
+*/

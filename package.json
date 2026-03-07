@@ -1,26 +1,26 @@
 {
-  "name": "dnd-lite",
+  "name": "sorcerers-cave",
   "version": "1.0.0",
   "description": "Rogue-like exploration game",
   "main": "build.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "dependencies": {
-    "body-parser": "1.18.2",
-    "eslintify": "^3.1.0"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "buildDeprecated": "./node_modules/.bin/esbuild js/main.js --bundle --outfile=public/client.js",
+    "build": "node build.js",
+    "watch": "./node_modules/.bin/esbuild src/main.ts --bundle --outfile=public/client.js --watch"
   },
   "devDependencies": {
-    "@babel/core": "^7.4.3",
-    "babel-cli": "^6.26.0",
-    "babel-plugin-source-map-support": "^2.0.1",
-    "babel-plugin-transform-object-rest-spread": "^6.26.0",
-    "babel-preset-env": "^1.6.1",
-    "babelify": "^8.0.0",
-    "browserify": "^16.1.1",
-    "source-map-support": "^0.5.12",
-    "watchify": "^3.11.0"
+    "@eslint/js": "^9.0.0",
+    "@types/tinycolor2": "^1.4.6",
+    "esbuild": "0.27.2",
+    "eslint": ">=8.0.0",
+    "typescript": "<5.9.0",
+    "typescript-eslint": "^8.36.0"
   },
   "author": "Hillary Spratt",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "tinycolor2": "^1.6.0"
+  }
 }
